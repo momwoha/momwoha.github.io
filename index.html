@@ -103,6 +103,45 @@ h3{font-size:20px;font-weight:600}
 .certs li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
 .certs b{color:var(--red)}
 .certs span{display:block;color:var(--muted);font-size:14px}
+/* Download CV button */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;
+  background:#fff;color:#0b4f8a;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.btn:hover,.btn:focus-visible{background:#e8f1fb;outline:2px solid #fff;outline-offset:2px}
+.btn.alt{background:var(--blue);color:#fff;box-shadow:none}
+.actions{margin-top:16px}
+
+/* PRINT / PDF version: compact two-page layout, menu and buttons hidden */
+@media print{
+  @page{size:A4;margin:10mm 12mm}
+  :root{color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;box-shadow:none!important}
+  body{font-size:9.5pt;line-height:1.4}
+  .wrap{max-width:none;padding:0}
+  nav,.actions,.no-print,#contact,footer{display:none!important}
+  header{border-radius:8px}
+  header .wrap{padding:14px 18px;gap:8px}
+  .photo{width:72px;border-width:3px}
+  h1{font-size:24pt}
+  .role{font-size:11pt;margin:6px 0 8px}
+  .intro{max-width:none;margin-bottom:10px}
+  .contact li{padding:4px 10px;font-size:9pt}
+  section{padding-block:8px;border:0}
+  section:nth-of-type(even){background:none}
+  h2{font-size:14pt;margin-bottom:6px;padding-bottom:3px;border-bottom:1.5px solid var(--blue);break-after:avoid}
+  h3{font-size:10.5pt}
+  .entry{grid-template-columns:118px minmax(0,1fr);gap:12px;padding:6px 0;break-inside:avoid}
+  .when{font-size:8.5pt;white-space:normal}
+  .where{margin:1px 0 3px}
+  .entry ul{padding-left:16px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .card{padding:8px 10px;break-inside:avoid}
+  .card h3{margin-bottom:6px}
+  .tags{gap:4px}.tags li{padding:1px 8px;font-size:8.5pt}
+  .certs{grid-template-columns:1fr 1fr;gap:5px 14px}
+  .certs li{grid-template-columns:38px minmax(0,1fr);gap:6px;padding:4px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;break-inside:avoid}
+  .certs span{font-size:8.5pt}
+  a{color:inherit;text-decoration:none}
+}
 footer{padding:32px 0;text-align:center;color:var(--muted);font-size:14px}
 
 /* ---------- 6. PHONE LAYOUT (screens narrower than 700px) ---------- */
@@ -140,6 +179,8 @@ footer{padding:32px 0;text-align:center;color:var(--muted);font-size:14px}
         <li>Phone: +254 714 739 497</li>
         <li>Nairobi, Kenya</li>
       </ul>
+      <!-- Download button: the PDF file sits next to index.html -->
+      <p class="actions"><a class="btn" href="Martin-Omwoha-CV.pdf" download>⬇ Download CV (PDF)</a></p>
     </div>
 
   </div>
@@ -301,6 +342,7 @@ footer{padding:32px 0;text-align:center;color:var(--muted);font-size:14px}
     <p>Email: <a href="mailto:martinomwoha95@gmail.com">martinomwoha95@gmail.com</a><br>
        Phone: +254 714 739 497<br>
        Location: Nairobi, Kenya</p>
+    <p class="actions"><a class="btn alt" href="Martin-Omwoha-CV.pdf" download>⬇ Download CV (PDF)</a></p>
     <p class="note">Referees available on request.</p>
   </div>
 </section>
