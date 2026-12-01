@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Omwoha · CV</title>
+
+<!-- Fonts: Literata for headings, Instrument Sans for body text -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+
+<style>
+/*
+  VOICE: calm, clinical, precise — a quality professional's record.
+  IDEA: a laboratory report — clean sections, skills shown like test results.
+  PICTURE: round profile photo beside the name.
+  COLOUR and TYPE: white + ink, prussian blue lead, carmine accent. Literata + Instrument Sans.
+  LAYOUT: header with name and picture, sticky section links, then one readable column of sections.
+*/
+
+/* ---------- 1. COLOURS (change these to re-theme the whole site) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1217);
+  --soft:light-dark(#f2f5f9,#171c24);
+  --ink:light-dark(#10131a,#e8ecf2);
+  --muted:light-dark(#4a5363,#a3adbd);
+  --line:light-dark(#dde3eb,#2a313c);
+  --blue:light-dark(#0b4f8a,#6fb0ec);
+  --red:light-dark(#c1121f,#ff6b74);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- 2. BASICS ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+
+/* ---------- 3. HEADER (top of page) ---------- */
+header{background:var(--blue);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr);
+  gap:32px;align-items:center;padding-block:clamp(36px,6vw,72px)}
+.kicker{font-weight:600;opacity:.85;margin:0 0 8px}
+h1{font-size:clamp(36px,6vw,52px);font-weight:600}
+.role{font-size:20px;margin:12px 0 18px;opacity:.95}
+.intro{max-width:68ch;margin:0 0 22px;opacity:.92}
+.contact{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.contact li{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:15px}
+.contact a{color:#fff}
+/* Profile photo: a circle with a white ring */
+.who{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
+.who>div{flex:1}
+.who .kicker{margin-bottom:4px}
+.photo{animation:rise .8s ease-out both;width:clamp(96px,12vw,128px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;
+  border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.25);flex:none}
+
+/* ---------- 4. SECTION LINKS (sticky menu) ---------- */
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 12px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+
+/* ---------- 5. SECTIONS ---------- */
+section{padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--soft)}
+h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:24px;color:var(--blue)}
+h3{font-size:20px;font-weight:600}
+
+/* Experience entries */
+.entry{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.entry:first-of-type{border-top:0}
+.when{color:var(--muted);font-weight:500;white-space:nowrap}
+.where{color:var(--muted);margin:4px 0 8px}
+.entry ul{margin:0;padding-left:20px}
+
+/* Skills shown as "test results" cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:18px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--soft)}
+
+/* Certificate badge */
+.badge{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--red);color:var(--red);
+  border-radius:10px;padding:8px 14px;font-weight:600}
+
+/* Placeholder text you still need to replace */
+.fill{text-decoration:underline dotted var(--red);text-underline-offset:4px}
+.note{font-size:14px;color:var(--muted)}
+
+/* Two-column list for professional skills */
+.cols{columns:2 280px;column-gap:32px;padding-left:20px;margin:0}
+.cols li{break-inside:avoid;margin-bottom:6px}
+/* Certificate list */
+.certs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.certs li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.certs b{color:var(--red)}
+.certs span{display:block;color:var(--muted);font-size:14px}
+footer{padding:32px 0;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- 6. PHONE LAYOUT (screens narrower than 700px) ---------- */
+@media(max-width:700px){
+  header .wrap{grid-template-columns:1fr}
+  .entry{grid-template-columns:1fr;gap:4px}
+}
+
+/* One gentle animation: the profile photo rises in when the page loads */
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.photo{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="wrap">
+    <div>
+      <!-- Profile photo beside the name (file: images/profile.jpg) -->
+      <div class="who">
+        <img class="photo" src="images/profile.jpg" alt="Portrait of Martin Omwoha" width="360" height="360">
+        <div>
+          <p class="kicker">Curriculum vitae</p>
+          <h1>Martin Omwoha</h1>
+        </div>
+      </div>
+      <p class="role">Medical Laboratory Scientist, MLS(ASCPi) &amp; Quality Officer · 4+ years' experience</p>
+      <p class="intro">Results-driven medical laboratory scientist delivering accurate, timely and reliable
+        diagnostic services. Experienced in clinical chemistry, haematology, immunology, microbiology,
+        molecular diagnostics and histopathology, with hands-on ISO 15189 quality management, IQC, EQA/PT
+        and method validation. Committed to regulatory compliance, audit readiness and better patient outcomes.</p>
+      <ul class="contact">
+        <li>Email: <a href="mailto:martinomwoha95@gmail.com">martinomwoha95@gmail.com</a></li>
+        <li>Phone: +254 714 739 497</li>
+        <li>Nairobi, Kenya</li>
+      </ul>
+    </div>
+
+  </div>
+</header>
+
+<!-- ===================== SECTION LINKS ===================== -->
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="when">Dec 2023 – Present</div>
+      <div>
+        <h3>Quality Officer</h3>
+        <p class="where">Crystal Lab Pathologists Laboratory</p>
+        <ul>
+          <li>Led the development, review and continuous improvement of Quality Management System (QMS) documentation, sustaining compliance with laboratory standards.</li>
+          <li>Improved test accuracy and consistency through test verification, Levey–Jennings chart interpretation, PT result analysis and corrective and preventive actions.</li>
+          <li>Kept operations running by maintaining equipment records, coordinating with suppliers and managing IQC material inventory.</li>
+          <li>Prepared monthly quality indicator reports that gave management actionable insights for quality improvement.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">Apr 2022 – Present</div>
+      <div>
+        <h3>Medical Laboratory Officer</h3>
+        <p class="where">Crystal Lab Pathologists Laboratory</p>
+        <ul>
+          <li>Performed laboratory analyses across chemistry, haematology, serology, immunoassays, microbiology, histology and cytology to support clinical decisions.</li>
+          <li>Protected specimen integrity and patient safety through phlebotomy, sample processing, LIMS registration and secure packaging of referral samples.</li>
+          <li>Maintained, troubleshot and optimised laboratory equipment to minimise downtime.</li>
+          <li>Implemented internal quality control, kept QC documentation, prepared culture media, performed AST and produced accurate test reports.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">Clinical attachment</div>
+      <div>
+        <h3>Clinical Laboratory Attaché (rotational training)</h3>
+        <p class="where">Kenyatta National Hospital</p>
+        <ul>
+          <li>Gained hands-on experience in sample collection, processing and analysis across multiple laboratory disciplines.</li>
+          <li>Developed histopathology and cytopathology skills: tissue processing, staining and microscopic interpretation.</li>
+          <li>Built microbiology expertise: culture media preparation, culture interpretation, antimicrobial susceptibility testing and reporting.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Diagnostics</h3>
+        <ul class="tags">
+          <li>Clinical chemistry</li><li>Haematology</li><li>Immunology</li><li>Microbiology</li>
+          <li>Molecular diagnostics</li><li>Histopathology</li><li>Cytology</li><li>AST</li>
+          <li>Phlebotomy</li><li>Specimen management</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Quality &amp; compliance</h3>
+        <ul class="tags">
+          <li>ISO 15189 QMS</li><li>IQC</li><li>EQA / PT</li><li>Levey–Jennings</li>
+          <li>Method validation &amp; verification</li><li>Measurement uncertainty</li><li>Root cause analysis</li>
+          <li>CAPA</li><li>Internal audit</li><li>Biosafety &amp; biosecurity</li><li>GCLP</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Operations &amp; communication</h3>
+        <ul class="tags">
+          <li>LIMS</li><li>Equipment calibration &amp; maintenance</li><li>SOP development</li>
+          <li>Scientific documentation</li><li>Research support</li><li>Data analysis</li>
+          <li>Inventory &amp; suppliers</li><li>Multidisciplinary teamwork</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="when">2017 – 2021</div>
+      <div>
+        <h3>BSc Medical Laboratory Science and Technology</h3>
+        <p class="where">University of Nairobi</p>
+        <p>Major disciplines: clinical chemistry; haematology and blood transfusion; histopathology and cytopathology;
+          immunology; medical microbiology and parasitology; molecular biology, bioinformatics and biostatistics;
+          laboratory management, research and ethics; community health; forensic science; laboratory animal science.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section id="certifications">
+  <div class="wrap">
+    <h2>Certifications &amp; training</h2>
+    <ul class="certs">
+      <li><b>2026</b><div>Data Analysis<span>ALX · February 2026</span></div></li>
+      <li><b>2024</b><div>Medical Laboratory Scientist, MLS(ASCPi)<span>American Society for Clinical Pathology</span></div></li>
+      <li><b>2023</b><div>Method Validation, Verification &amp; Root Cause Analysis<span>Ranqual Consulting Group</span></div></li>
+      <li><b>2023</b><div>Method Validation &amp; Measurement Uncertainty<span>Ranqual Consulting Group</span></div></li>
+      <li><b>2023</b><div>Biosafety and Biosecurity<span>Ranqual Consulting Group</span></div></li>
+      <li><b>2022</b><div>Internal Audit (ISO 15189)<span>Kenya Medical Laboratory Technicians and Technologists Board</span></div></li>
+      <li><b>2021</b><div>Introduction to Good Clinical Laboratory Practice (GCLP)<span>The Global Health Network</span></div></li>
+      <li><b>2021</b><div>Speak Up and Lead · Self-Management<span>African Managers Institute</span></div></li>
+      <li><b>2020</b><div>Problem Solving<span>African Managers Institute</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== LEADERSHIP & MEMBERSHIPS ===================== -->
+<section id="leadership">
+  <div class="wrap">
+    <h2>Leadership &amp; memberships</h2>
+    <div class="entry">
+      <div class="when">2022 – Present</div>
+      <div><h3>Registered Member</h3><p class="where">Kenya Medical Laboratory Technicians and Technologists Board (KMLTTB)</p></div>
+    </div>
+    <div class="entry">
+      <div class="when">2019 – 2021</div>
+      <div><h3>Chairman, then Vice Chair (2021)</h3><p class="where">Association of Medical Laboratory Science and Technology Students, University of Nairobi (AMELSTUN)</p></div>
+    </div>
+    <div class="entry">
+      <div class="when">2020 – 2021</div>
+      <div><h3>Secretary</h3><p class="where">Students One Health Innovation Club, College of Health Sciences, University of Nairobi</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Open to medical laboratory science and laboratory quality roles.</p>
+    <p>Email: <a href="mailto:martinomwoha95@gmail.com">martinomwoha95@gmail.com</a><br>
+       Phone: +254 714 739 497<br>
+       Location: Nairobi, Kenya</p>
+    <p class="note">Referees available on request.</p>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Martin Omwoha</footer>
+
+</body>
+</html>
